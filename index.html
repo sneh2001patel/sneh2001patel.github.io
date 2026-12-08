@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneh Patel</title>
+<meta name="claude:search" content="A one-page academic homepage for a computer science master's student researching LLM-assisted performance diagnosis from kernel traces. It lists publications grouped as published and under review, talks, open-source work, experience and awards. The header shows a chat-style illustration of an LLM answering a performance question from evidence chips.">
+<meta name="description" content="Sneh Patel, M.Sc. Computer Science at Brock University. Research on LLM-assisted performance diagnosis from kernel traces, observability and reliable AI infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, academic; a researcher's front page, not a pitch.
+   IDEA: a grounded LLM answer: the header is a question, the systems evidence, and a checked answer being typed.
+   PICTURE: chat-style composition: question bubble, three evidence chips wired into an LLM answer card with a cursor.
+   COLOUR and TYPE: Tokyo Night Moon (Sneh's choice): #222436 ground, #2f334d cards, #c8d3f5 text, #82aaff links, #c099ff highlights; Montserrat 700 for name and headings, Inter for text and nav (Sneh's choice), Plex Mono for dates and lane labels.
+   LAYOUT: section nav pinned at the very top, then name and links left over the timeline band, then one readable column of sections with dated rows. */
+:root{color-scheme:dark;
+--bg:#222436;--card:#2f334d;--ink:#c8d3f5;--mute:#a9b1d6;--line:#3b4261;--link:#82aaff;--accent:#c099ff;
+--run:#82aaff;--wait:#ff966c;--sys:#636da6;--band:#1e2030;--out:#4fd6be}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:58px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--run);outline-offset:2px;border-radius:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(5vw,18px)}
+header{background:var(--band);border-bottom:1px solid var(--line);min-height:100vh;min-height:100svh;display:flex;align-items:center;position:relative}
+.down{position:absolute;left:50%;bottom:calc(58px + 16px);transform:translateX(-50%);display:grid;place-items:center;width:48px;height:64px;color:var(--accent)}
+.down:hover{color:var(--link)}
+.down path{stroke-width:5}
+header{padding-bottom:140px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.down path{animation:chev 1.8s ease-in-out infinite}.down path:nth-child(2){animation-delay:.2s}.down path:nth-child(3){animation-delay:.4s}@keyframes chev{0%,100%{opacity:.25}40%{opacity:1}}}
+header>.wrap{width:100%;max-width:1140px}nav .wrap{max-width:1140px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(32px,5vw,64px)}
+h1{font-family:Montserrat,system-ui,sans-serif;font-size:clamp(40px,6vw,68px);line-height:1.05;margin:0 0 14px;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.role{margin:0 0 6px;font-size:17.5px}.role span{color:var(--mute)}
+.icons{display:flex;gap:12px;margin-top:22px;align-items:center}
+.ic,.mail summary{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;transition:color .15s,background .15s}
+.ic:hover,.mail summary:hover,.mail[open] summary{color:var(--link);background:#383d5c}
+.ic svg,.mail summary svg{width:22px;height:22px}
+.ic:focus-visible,.mail summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.mail{position:relative}.mail summary{list-style:none}.mail summary::-webkit-details-marker{display:none}
+.pop{position:absolute;left:0;top:56px;z-index:3;display:grid;gap:4px;min-width:250px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.pop a{display:grid;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--link);font-size:15px}.pop a:hover{background:#383d5c}
+.pop b{font-size:12px;font-weight:500;color:var(--mute)}
+.fig{position:relative;min-height:clamp(250px,38vh,420px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.chat{display:grid;gap:14px;font-family:"IBM Plex Mono",monospace}
+.q{justify-self:end;background:var(--card);border-radius:14px;padding:12px 16px;font-size:14.5px;max-width:100%}
+.row{display:grid;grid-template-columns:auto 34px minmax(0,1fr);align-items:center}
+.ev{display:grid;gap:10px}.ev span{border:1.5px solid var(--link);color:var(--link);border-radius:8px;padding:5px 10px;font-size:12.5px;white-space:nowrap}
+.wire{width:34px;height:120px}.wire path{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ans{background:var(--card);border-radius:14px;padding:16px 18px;min-height:190px}
+.who{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:12.5px}.who i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--band);font-style:normal;font-size:11px;font-weight:700}
+.ans p{margin:12px 0;font-size:14px;line-height:1.6;min-height:4.8em}
+.ans p.typing::after{content:"";display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:-3px;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ok{color:var(--out);font-size:12px;transition:opacity .4s}.ans.wait .ok{opacity:0}
+.cap{font-size:12px;color:var(--mute);justify-self:end}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:10px}.ev{grid-template-columns:repeat(auto-fit,minmax(0,max-content));display:flex;flex-wrap:wrap;gap:8px}.wire{display:none}.ans{min-height:0}}
+nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px 18px;overflow-x:auto;padding-block:10px;font-size:15.5px;font-weight:500}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 0}nav a:hover{color:var(--link)}
+section{padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+h2{font-family:Montserrat,system-ui,sans-serif;font-size:clamp(28px,3vw,34px);line-height:1.15;margin:0 0 20px;font-weight:700}
+h3{font-size:17px;margin:28px 0 10px;color:var(--mute);font-weight:600}
+p{max-width:70ch;margin:0 0 12px}
+.rows{list-style:none;margin:0;padding:0}
+.rows>li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.rows>li:first-child{border-top:0}
+.when{font:14px/1.7 "IBM Plex Mono",monospace;color:var(--accent);white-space:nowrap}
+.pub .t{font-weight:500}.pub .a{color:var(--mute)}.pub .a b{color:var(--ink);font-weight:600}
+.pub .v{font-style:italic}
+.tag{display:inline-block;font-size:13px;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tag{border-color:var(--accent);color:var(--accent)}
+.links{font-size:15.5px;font-weight:500;margin-top:2px}.links a{margin-right:12px;white-space:nowrap}
+.note{font-size:14.5px;color:var(--accent)}
+.sub{font-size:15px;color:var(--mute)}
+.rows.card>li{background:var(--card);border:0;border-radius:10px;padding:14px 18px;margin-bottom:10px}
+.rows.card>li:last-child{margin-bottom:0}
+ul.plain{margin:6px 0 0;padding-left:1.1em}ul.plain li{margin:3px 0;max-width:70ch}
+footer{padding-block:28px;color:var(--mute);font-size:14px}
+@media(min-width:600px){h1{white-space:nowrap}}@media(min-width:1000px){.role{white-space:nowrap}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.fig{min-height:200px}}
+@media(max-width:560px){.rows>li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#opensource">Open source</a><a href="#experience">Experience</a><a href="#awards">Awards</a>
+</div></nav>
+
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>SNEH PATEL</h1>
+      <p class="role">M.Sc. Computer Science · THREADS Lab, Brock University · Ciena</p>
+      <p class="role"><span>Advised by Prof. Naser Ezzati-Jivan</span></p>
+      <p style="margin-top:14px">When a system slows down, my LLM-based tools can explain why. I&#39;m applying to PhD programs for Fall 2027 and would love to connect.</p>
+      <div class="icons">
+        <details class="mail"><summary aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></summary>
+          <div class="pop"><a href="mailto:sp18oo@brocku.ca"><b>Brock</b>sp18oo@brocku.ca</a><a href="mailto:sneh3dev@gmail.com"><b>Personal</b>sneh3dev@gmail.com</a></div></details>
+        <a class="ic" href="cv.pdf" aria-label="CV (PDF)" title="CV (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
+        <a class="ic" href="https://github.com/sneh2001patel" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="ic" href="https://www.linkedin.com/in/snehpatel14" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="chat" role="img" aria-label="Illustration: a question about a latency spike, three pieces of system evidence, and an LLM answer checked against them.">
+        <div class="q">Why did p99 latency spike at 14:02?</div>
+        <div class="row">
+          <div class="ev"><span>trace: futex 41%</span><span>log: pool full</span><span>GPU: idle 62%</span></div>
+          <svg class="wire" viewBox="0 0 40 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 22 20, 18 60, 40 60 M0 60 L40 60 M0 100 C 22 100, 18 60, 40 60"/></svg>
+          <div class="ans"><div class="who"><i>✓</i>LLM</div><p id="typed" data-t="Lock contention on worker-2 blocked the request pool, so the GPU sat idle.">Lock contention on worker-2 blocked the request pool, so the GPU sat idle.</p><div class="ok">✓ checked against 3 sources</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="down" href="#news" aria-label="Scroll to content"><svg width="32" height="48" viewBox="0 0 32 48" fill="none" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 6l12 10 12-10"/><path d="M4 19l12 10 12-10"/><path d="M4 32l12 10 12-10"/></svg></a>
+</header>
+
+<main class="wrap">
+<section id="news">
+  <h2>News</h2>
+  <ul class="rows">
+    <li><span class="when">Dec 2026</span><span>Presented TraceAssist at the DORSAL Progress Report Meeting, Polytechnique Montréal.</span></li>
+    <li><span class="when">Dec 2026</span><span>TraceAssist preprint submitted to arXiv.</span></li>
+    <li><span class="when">Dec 2026</span><span>Contributed TraceAssist analyses to <a href="https://github.com/eclipse-tmll/tmll/pulls">TMLL</a>, part of the Eclipse Trace Compass ecosystem, through 7 pull requests now under review.</span></li>
+    <li><span class="when">Nov 2026</span><span>Presented TraceAssist at the OXAI Conference, York University.</span></li>
+    <li><span class="when">2026</span><span>TraceSynth accepted at FSE 2026, Industry Track.</span></li>
+  </ul>
+</section>
+
+<section id="research">
+  <h2>Research</h2>
+  <p>My research lies at the intersection of machine learning and software systems. I build AI-assisted tools that help developers diagnose performance issues using execution traces and other telemetry data. The tools produce answers backed by measurable evidence and recognize when that evidence is insufficient.</p>
+  <p><b>TraceAssist</b> is a framework that answers natural-language questions about Linux kernel traces. Using components such as <b>AI skills</b>, <b>RAG</b>, <b>statistical machine learning</b>, and <b>analyzers</b>, it gathers measurements from the trace, which an LLM uses to answer questions. On TraceSymptoms, a 56-trace benchmark with negative controls, TraceAssist reached <b>0.93 balanced accuracy</b> against <b>0.58–0.79</b> for LLM and agent baselines, with a median answer time of <b>17 seconds</b>. The work is funded through <b>Mitacs Accelerate</b> in partnership with <b>Ciena</b>.</p>
+</section>
+
+<section id="publications">
+  <h2>Publications</h2>
+  <h3>Under review</h3>
+  <ul class="rows pub card" id="review"></ul>
+  <h3>Published</h3>
+  <ul class="rows pub card" id="published"></ul>
+</section>
+
+<section id="talks">
+  <h2>Talks</h2>
+  <ul class="rows">
+    <li><span class="when">Dec 2026</span><span><span class="t">TraceAssist: An Agentic Assistant for Natural-Language Performance Analysis in Trace Compass.</span> DORSAL Progress Report Meeting, Polytechnique Montréal.<div class="links"><a href="https://www.dorsal.polymtl.ca/files/december2026/spatel_december2026_trace_assist_kernel_traces_llm.pdf">Slides</a></div></span></li>
+    <li><span class="when">Nov 2026</span><span><span class="t">TraceAssist: Answering Kernel Trace Questions in Natural Language.</span> OXAI Conference, York University.</span></li>
+  </ul>
+</section>
+
+<section id="opensource">
+  <h2>Open source</h2>
+  <ul class="rows card">
+    <li><span class="when">2026</span><span><b>TMLL</b> (Trace Compass machine-learning library, Eclipse Trace Compass ecosystem). Contributed TraceAssist's thread-level analyses, such as per-thread system-call frequency, through <a href="https://github.com/eclipse-tmll/tmll/pulls">7 pull requests</a> now under review.</span></li>
+  </ul>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <h3>Research</h3>
+  <ul class="rows">
+    <li><span class="when">Sep 2025–now</span><span><b>Artificial Intelligence Researcher</b>, THREADS Lab, <b>Brock University</b> · with <b>Ciena</b><br><span class="sub">Graduate research position · Mitacs Accelerate</span>
+      <ul class="plain"><li>Let engineers question kernel traces in plain language by building TraceAssist, a structured LLM pipeline where code measures through MCP servers I wrote (Java analyzers, TMLL, RAG) and the LLM only explains.</li><li>Delivered answers to engineers with no tracing experience in a median of 17 seconds, without thread IDs, by writing AI skills that choose the threads, time window and analysis budget for each question, instead of the LLM.</li><li>Made every AI answer checkable against the trace by grounding it in tool outputs and linking each claim to the exact Trace Compass view that shows it.</li><li>Built a controller that automatically starts and stops short NVIDIA Nsight Systems profiling bursts on LLM serving (vLLM on an NVIDIA L4, 273 sessions) to find when a GPU profile has collected enough data to stop.</li></ul></span></li>
+    <li><span class="when">Jan–Aug 2021</span><span><b>Research Assistant (Co-op)</b>, Brock University<br><span class="sub">Automated root-cause analysis of performance outliers · Supervisor: Prof. Naser Ezzati-Jivan</span>
+      <ul class="plain"><li>Reached over 97% accuracy on latency outlier detection by converting LTTng kernel traces into system-level dependency graphs and combining them with machine learning models built in Python and scikit-learn.</li><li>Clustered traces with DBSCAN and OPTICS to find latency outliers, leading to a first-author IEEE QRS 2021 paper.</li><li>Held tracing overhead to 10.1% versus 42% for full kernel tracing by enabling only the syscalls the graphs need.</li></ul></span></li>
+  </ul>
+  <h3>Industry</h3>
+  <ul class="rows">
+    <li><span class="when">Apr–Sep 2022</span><span><b>Data Engineer</b>, TD Bank<br><span class="sub">Enterprise data pipelines and financial reporting infrastructure</span>
+      <ul class="plain"><li>Cut shared-server load by roughly 40% by migrating legacy SAS batch programs to Alteryx and Python pipelines.</li><li>Saved downstream teams an estimated 40+ hours a month by automating financial reporting workflows in Python, replacing error-prone manual data entry.</li></ul></span></li>
+    <li><span class="when">Sep–Dec 2021</span><span><b>Junior Data Scientist (Co-op)</b>, Ontario Ministry of Transportation<br><span class="sub">Computer vision and predictive maintenance</span>
+      <ul class="plain"><li>Trained a PyTorch CNN that reached 95% accuracy on highway vehicle detection across 1,000+ camera images.</li><li>Contributed to an early-stage road maintenance prediction model using weather, collision and maintenance data.</li></ul></span></li>
+  </ul>
+  <h3>Teaching</h3>
+  <ul class="rows">
+    <li><span class="when">Sep 2025–now</span><span><b>Teaching Assistant</b>, Brock University<br><span class="sub">COSC 4P01 Software Engineering I and COSC 4P02 Software Engineering II</span>
+      <ul class="plain"><li>Grade assignments and exams, enforce academic integrity, and oversee two other TAs, reporting to the instructor.</li></ul></span></li>
+  </ul>
+  <h3>Education</h3>
+  <ul class="rows">
+    <li><span class="when">2025–2027</span><span><b>M.Sc. Computer Science</b>, Brock University (expected June 2027). GPA 3.9/4.0. Thesis: TraceAssist, a tool-grounded LLM system for natural-language performance analysis of kernel traces. Supervisor: Prof. Naser Ezzati-Jivan. Funded by Mitacs Accelerate with Ciena.</span></li>
+    <li><span class="when">2019–2024</span><span><b>B.Sc. Computer Science</b> (Software Engineering concentration, Co-op), Brock University. First-Class Standing, Dean&#39;s List.</span></li>
+  </ul>
+</section>
+
+<section id="awards">
+  <h2>Awards</h2>
+  <ul class="rows">
+    <li><span class="when">2025–now</span><span>Mitacs Accelerate research funding (with Ciena).</span></li>
+    <li><span class="when">B.Sc.</span><span>Dean's List and First-Class Standing, Brock University.</span></li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">Last updated <time id="upd" datetime="2026-12-08T06:19:00Z" data-fallback="2026-12-08T06:19:00Z">December 2026</time>.</footer>
+
+<script>
+{
+const ME='S. Patel';
+const pubs=[
+ {s:'r',y:'2027',t:'Let Code Measure, Let the LLM Explain: Answering Kernel Trace Questions with TraceAssist',a:'S. Patel, Y. Sehgal, M. Panahandeh, F. Tetreault, N. Ezzati-Jivan',v:'ICPE 2027, Industry Track',links:[],note:'arXiv preprint forthcoming'},
+ {s:'r',y:'2027',t:'When Is a GPU Profile Enough? An Empirical Study of Stopping GPU Profiling in LLM Serving',a:'S. Patel, Y. Sehgal, M. Panahandeh, N. Ezzati-Jivan',v:'CAIN 2027',links:[]},
+ {s:'r',y:'2027',t:'Same Answer, Different Path: Tolerance-Free, Single-Device Oracles for Silent Data Corruption on AI Accelerators',a:'S. Patel, Y. Sehgal, M. Panahandeh, N. Ezzati-Jivan',v:'ICSE 2027, Industry Challenge',links:[]},
+ {s:'r',y:'2027',t:'Inquest: Log-Guided Root-Cause Code Localization with a Staged Agent',a:'Y. Sehgal, S. Patel, M. Panahandeh, N. Ezzati-Jivan',v:'ICSE 2027, Industry Challenge',links:[['arXiv','https://arxiv.org/abs/2611.19554']]},
+ {s:'r',y:'2027',t:'Traceback to the Future: What Logs Add to LLM-Based Root-Cause Localization',a:'Y. Sehgal, S. Patel, M. Panahandeh, N. Ezzati-Jivan',v:'ICSE 2027, Industry Challenge',links:[]},
+ {s:'r',y:'2027',t:'Below the Stopwatch: Checking the Performance Claims of Coding Agents in the Kernel',a:'Y. Sehgal, S. Patel, M. Panahandeh, N. Ezzati-Jivan',v:'AGENT 2027, Workshop',links:[['arXiv','https://arxiv.org/abs/2611.31460']]},
+ {s:'r',y:'2027',t:'Diluted, Not Removed: How System Limits Slow Down AI Coding Agents',a:'Y. Sehgal, S. Patel, M. Panahandeh, N. Ezzati-Jivan',v:'ICPE 2027',links:[]},
+ {s:'p',y:'2026',t:'TraceSynth: Generating Production-Quality Kernel Traces with Constraint-Guided Diffusion Models',a:'Y. Sehgal, S. Patel, M. Panahandeh, N. Ezzati-Jivan, F. Tetreault',v:'ACM International Conference on the Foundations of Software Engineering (FSE), Industry Track',links:[['DOI','https://doi.org/10.1145/3803437.3805222'],['arXiv','https://arxiv.org/abs/2607.12104']]},
+ {s:'p',y:'2023',t:'Uncovering Steady State Executions in Java Microbenchmarking with Call Graph Analysis',a:'M. Janecek, S. Patel, N. Ezzati-Jivan',v:'Companion of the ACM/SPEC International Conference on Performance Engineering (ICPE), Data Challenge Track, pp. 71–75',links:[['DOI','https://doi.org/10.1145/3578245.3584689']]},
+ {s:'p',y:'2021',t:'Automated Cause Analysis of Latency Outliers Using System-Level Dependency Graphs',a:'S. Patel, B. Park, N. Ezzati-Jivan, Q. Fournier',v:'IEEE International Conference on Software Quality, Reliability and Security (QRS), pp. 422–433',links:[['DOI','https://doi.org/10.1109/QRS54544.2021.00054'],['arXiv','https://arxiv.org/abs/2207.06515']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=p=>`<li><span class="when">${esc(p.y)}</span><span><span class="t">${esc(p.t)}</span><br>
+  <span class="a">${esc(p.a).replace(ME,'<b>'+ME+'</b>')}</span><br>
+  <span class="v">${esc(p.v)}</span>${p.note?` <span class="note">· ${esc(p.note)}</span>`:''}
+  ${p.links.length?`<div class="links">${p.links.map(([l,u])=>`<a href="${esc(u)}">${esc(l)}</a>`).join('')}</div>`:''}</span></li>`;
+document.getElementById('review').innerHTML=pubs.filter(p=>p.s==='r').map(row).join('');
+document.getElementById('published').innerHTML=pubs.filter(p=>p.s==='p').map(row).join('');
+
+{const el=document.getElementById('upd');
+ let t=new Date(document.lastModified);const now=Date.now();
+ if(isNaN(t)||Math.abs(now-t)<5000)t=new Date(el.dataset.fallback);
+ const sec=Math.max(0,(now-t)/1000),rtf=new Intl.RelativeTimeFormat('en',{numeric:'auto'});
+ const u=[['year',31536000],['month',2592000],['week',604800],['day',86400],['hour',3600],['minute',60]];
+ let txt='just now';for(const [n,v] of u){if(sec>=v){txt=rtf.format(-Math.floor(sec/v),n);break}}
+ el.textContent=txt;el.dateTime=t.toISOString();el.title=t.toLocaleString('en-CA',{dateStyle:'long',timeStyle:'short'});}
+const ml=document.querySelector('.mail');
+document.querySelectorAll('[data-todo]').forEach(x=>x.addEventListener('click',e=>e.preventDefault()));
+document.addEventListener('click',e=>{if(ml.open&&!ml.contains(e.target))ml.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ml.open=false});
+const tp=document.getElementById('typed'),full=tp.dataset.t,ans=tp.parentElement;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ tp.textContent='';tp.classList.add('typing');ans.classList.add('wait');let k=0;
+ const tick=()=>{tp.textContent=full.slice(0,++k);if(k<full.length)setTimeout(tick,32);else ans.classList.remove('wait')};
+ setTimeout(tick,700);
+}
+}
+</script>
+</body>
+</html>
